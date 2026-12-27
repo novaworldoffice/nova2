@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171815">
+  <meta name="description" content="NOVA؛ فروشگاهی برای انتخاب‌های دقیق‌تر و تجربه خریدی آرام و ساده.">
+  <meta name="color-scheme" content="dark light">
+  <title>NOVA — انتخاب‌های متفاوت</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="images.js" defer></script>
+  <script src="catalog-data.js" defer></script>
+  <script src="static-api.js" defer></script>
+  <script src="store.js" defer></script>
+  <script src="final-ui-fixes.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="mobile-menu-toggle icon-button" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="wordmark" href="/" aria-label="صفحه اصلی NOVA">NOVA</a>
+      <nav id="primary-nav" class="primary-nav" aria-label="منوی اصلی">
+        <a href="/" data-nav="home">خانه</a>
+        <div class="nav-dropdown" id="shop-nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" id="shop-menu-trigger" aria-expanded="false" aria-controls="mega-menu" data-nav="shop">فروشگاه <span class="chevron" aria-hidden="true">⌄</span></button>
+          <div class="mega-menu" id="mega-menu">
+            <div class="mega-menu-intro"><span class="eyebrow">NOVA · مجموعه‌ها</span><strong>برای هر روز، انتخابی دقیق‌تر.</strong><a href="/shop">مشاهده همه محصولات <span>←</span></a></div>
+            <div class="mega-menu-links" id="mega-menu-links"></div>
+          </div>
+        </div>
+        <a href="/shop#shop-categories" data-nav="categories">دسته‌بندی‌ها</a>
+        <a href="/shop?sort=newest" data-nav="latest">جدیدترین‌ها</a>
+        <a href="/compare" data-nav="compare">مقایسه</a><a href="/sets" data-nav="sets">ست‌ساز</a>
+        <a href="/bestsellers" data-nav="bestsellers">پرفروش‌ترین‌ها</a>
+        <a class="nav-special" href="/promotions" data-nav="promotions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.2 6.5L21 11l-6.8 2.5L12 20l-2.2-6.5L3 11l6.8-2.5L12 2Z"/></svg>پیشنهادهای ویژه</a>
+        <a href="/about" data-nav="about">درباره ما</a>
+        <a href="/contact" data-nav="contact">تماس با ما</a>
+      </nav>
+      <div class="header-utilities">
+        <form class="header-search" id="header-search-form" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="header-search-input" type="search" name="q" placeholder="جست‌وجو در فروشگاه..." aria-label="جست‌وجو در فروشگاه" autocomplete="off">
+        </form>
+        <div class="header-actions">
+        <button class="icon-button mobile-search-open" id="search-open" type="button" aria-label="جست‌وجو" title="جست‌وجو"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button>
+        <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="تغییر پوسته" title="تغییر پوسته" aria-pressed="false">
+          <svg class="theme-glyph theme-glyph-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="theme-glyph theme-glyph-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z"/></svg>
+        </button>
+        <a class="icon-button account-shortcut" href="/account" aria-label="حساب کاربری" title="حساب کاربری" data-nav="account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.7-3.5 3.2-5.3 7.5-5.3s6.8 1.8 7.5 5.3"/></svg></a>
+        <a class="icon-button wishlist-shortcut" href="/wishlist" aria-label="علاقه‌مندی‌ها" title="علاقه‌مندی‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.8c0 5.2-8.5 10.1-8.5 10.1S3.5 14 3.5 8.8A4.3 4.3 0 0 1 12 6.7a4.3 4.3 0 0 1 8.5 2.1Z"/></svg></a>
+        <button class="icon-button cart-shortcut" id="cart-open" type="button" aria-label="نمایش سبد خرید" title="سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="cart-count" id="cart-count">۰</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="app" tabindex="-1" aria-live="polite">
+    <div class="page-loading"><span class="loader" aria-hidden="true"></span><span>در حال آماده‌سازی NOVA…</span></div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand"><a class="wordmark" href="/" aria-label="صفحه اصلی NOVA">NOVA</a><p>برای انتخاب‌هایی که با دقت شکل می‌گیرند.</p><span class="demo-note">نسخه نمایشی · بدون فروش واقعی</span></div>
+      <div class="footer-column"><span class="footer-label">گشت‌وگذار</span><a href="/shop">همه محصولات</a><a href="/bestsellers">پرفروش‌ها</a><a href="/promotions">پیشنهادهای ویژه</a><a href="/compare">مقایسه محصولات</a><a href="/sets">ست‌ساز شخصی</a><a href="/wishlist">علاقه‌مندی‌ها</a><a href="/cart">سبد خرید</a><a href="/account">حساب کاربری</a></div>
+      <div class="footer-column"><span class="footer-label">NOVA</span><a href="/about">درباره ما</a><a href="/contact">تماس با ما</a><span class="footer-label footer-support-label">پشتیبانی مشتریان</span><a class="footer-contact-link" href="https://t.me/The_Mohamadreza1" target="_blank" rel="noopener noreferrer">پشتیبانی در تلگرام</a><a class="footer-contact-link" href="mailto:novaworld.office@gmail.com" dir="ltr">novaworld.office@gmail.com</a><span class="footer-muted">اطلاعات و قیمت‌های این نسخه صرفاً برای آزمایش طراحی و عملکرد فروشگاه‌اند.</span></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> NOVA</span><span>ساخته‌شده برای تجربه‌ای ساده‌تر.</span></div>
+  </footer>
+
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <form method="dialog" class="dialog-top"><div><span class="eyebrow">NOVA · جست‌وجو</span><h2 id="search-title">دنبال چه چیزی هستید؟</h2></div><button class="icon-button" aria-label="بستن جست‌وجو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+    <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="search-input" type="search" placeholder="نام محصول یا دسته‌بندی را بنویسید…" autocomplete="off"><span class="search-shortcut">بستن</span></label>
+    <div id="search-results" class="search-results"><p class="muted-copy">جست‌وجو در میان محصولات نمایشی.</p></div>
+  </dialog>
+
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-label="سبد خرید سریع">
+    <div class="drawer-backdrop" data-cart-close></div>
+    <section class="drawer-panel"><div class="drawer-heading"><div><span class="eyebrow">NOVA · سبد خرید</span><h2>سبد خرید <span id="drawer-count">۰</span></h2></div><button class="icon-button" type="button" data-cart-close aria-label="بستن سبد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="drawer-lines" id="drawer-lines"></div><div class="drawer-footer"><div class="summary-row"><span>جمع کالاها</span><strong id="drawer-subtotal">—</strong></div><p>مبلغ‌ها نمایشی‌اند و پرداخت واقعی انجام نمی‌شود.</p><a class="button button-full" href="/cart">مشاهده سبد خرید <span>←</span></a></div></section>
+  </aside>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
